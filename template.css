@@ -1,0 +1,84 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 213 31% 7%;
+    --foreground: 200 22% 95%;
+    --card: 211 24% 12%;
+    --primary: 182 61% 55%;
+    --primary-foreground: 213 42% 10%;
+    --primary-readable: 179 72% 75%;
+    --muted-foreground: 205 14% 73%;
+    --border: 210 21% 24%;
+    --ring: 182 61% 55%;
+    --gradient-primary: linear-gradient(135deg, hsl(174, 65%, 67%), hsl(199, 70%, 54%));
+    --gradient-card: linear-gradient(180deg, hsl(211, 25%, 14%), hsl(213, 31%, 8%));
+    --shadow-glow: 0 0 60px -12px hsl(182 61% 55% / 0.3);
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  a:hover { color: hsl(var(--primary-readable)); }
+  a.bg-gradient-primary:hover { color: hsl(var(--primary-foreground)); opacity: .9; }
+  button:disabled { cursor: not-allowed; }
+  code { color: hsl(var(--primary-readable)); overflow-wrap: anywhere; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  .text-primary-readable { color: hsl(var(--primary-readable)); }
+  .bg-gradient-primary { background-image: var(--gradient-primary); }
+  .bg-gradient-card { background-image: var(--gradient-card); }
+  .glow-shadow { box-shadow: var(--shadow-glow); }
+  .section-padding { @apply py-16 md:py-24; }
+}
+
+@layer components {
+  .brand-mark {
+    @apply flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground;
+  }
+  .hero-grid {
+    @apply pointer-events-none absolute inset-0 opacity-40;
+    background-image: linear-gradient(to right, hsl(var(--border) / .4) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border) / .35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent 72%);
+  }
+  .intro-badge { background: hsl(var(--primary) / .1); border-color: hsl(var(--primary) / .2); }
+  .status-dot { @apply h-2 w-2 rounded-full bg-primary; }
+  .trust-item {
+    @apply flex min-h-11 items-center gap-2 rounded-md border border-border/70 bg-background/70 px-3 text-sm text-muted-foreground;
+  }
+  .trust-item span { @apply shrink-0 text-primary; }
+  .profile-card { @apply rounded-2xl border border-border bg-gradient-card p-6 md:p-8; }
+  .icon-box { @apply inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary-readable; }
+  .step-number { @apply text-5xl font-extrabold text-gradient; }
+  .disabled-button { @apply w-full rounded-lg border border-border bg-card px-6 py-3 font-semibold text-muted-foreground; }
+  .faq-card { @apply rounded-xl border border-border bg-card p-5; }
+  .faq-card summary { @apply cursor-pointer text-lg font-semibold; }
+  .faq-card p { @apply mt-3 text-muted-foreground; }
+  .faq-card a { @apply text-primary-readable underline; }
+  .skip-link { @apply fixed left-4 top-4 z-50 rounded-lg bg-gradient-primary px-4 py-3 font-semibold text-primary-foreground; transform: translateY(-200%); }
+  .skip-link:focus { transform: none; }
+}
+
+@media (max-width: 900px) {
+  header nav .nav-links { order: 3; width: 100%; gap: .75rem 1rem; }
+  .hero { padding-top: 10rem; }
+  html { scroll-padding-top: 9rem; }
+}
+
+@media (max-width: 480px) {
+  .container { padding-inline: 1rem; }
+  .hero h1 { font-size: 2.5rem; }
+  .nav-cta { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

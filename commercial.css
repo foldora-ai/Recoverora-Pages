@@ -1,0 +1,7 @@
+﻿.recoverora-privacy { position: fixed; z-index: 1000; right: 1rem; bottom: 1rem; width: min(25rem, calc(100vw - 2rem)); padding: 18px; border: 1px solid #385563; background: #10252e; color: #f1faf3; border-radius: 13px; box-shadow: 0 16px 45px #172f2340; font-size: 14px; line-height: 1.55; }
+.recoverora-privacy[hidden] { display: none; }
+.recoverora-privacy p { margin: 0 0 14px; }
+.recoverora-privacy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.recoverora-privacy button { min-height: 44px; cursor: pointer; border: 1px solid #9cc6a7; border-radius: 7px; color: #fff; background: transparent; padding: 8px 15px; font: 650 14px "Segoe UI", system-ui, sans-serif; }
+.recoverora-privacy button[data-accept] { background: #bde3c6; color: #10252e; }
+.recoverora-privacy a { color: #d2ebd6; font-size: 13px; margin-left: 4px; }

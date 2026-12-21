@@ -1,0 +1,11 @@
+﻿{
+  "name": "recoverora-website",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tailwindcss -i template.css -o styles.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}
