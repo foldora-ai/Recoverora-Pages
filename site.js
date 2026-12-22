@@ -46,7 +46,7 @@
     return url.href;
   }
 
-  enableLink("[data-checkout-button]", checkoutUrl(), "Buy Recoverora — $49.99 USD");
+  enableLink("[data-checkout-button]", checkoutUrl(), "Buy Recoverora — $39.99 USD");
 
   const downloadUrl = window.location.protocol === "https:" ? configuredUrl(config.download) : null;
   enableLink("[data-download-button]", downloadUrl, "Download for Windows (x64)");

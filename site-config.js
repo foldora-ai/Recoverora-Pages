@@ -2,7 +2,7 @@
 
 // Public configuration only. Credentials and payment verification stay server-side.
 window.RecoveroraConfig = {
-  price: { amount: 49.99, currency: "USD", billing: "one-time" },
+  price: { amount: 39.99, currency: "USD", billing: "one-time" },
   checkout: {
     enabled: false,
     provider: "",
