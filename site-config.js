@@ -4,9 +4,9 @@
 window.RecoveroraConfig = {
   price: { amount: 39.99, currency: "USD", billing: "one-time" },
   checkout: {
-    enabled: false,
-    provider: "",
-    gumroad: { url: "" },
+    enabled: true,
+    provider: "gumroad",
+    gumroad: { url: "https://computora.gumroad.com/l/recoverora" },
     paddle: { url: "", approvedHost: "" }
   },
   download: { enabled: false, url: "" },
